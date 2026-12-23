@@ -1,0 +1,4 @@
+const defaults={indent:'2',semi:true,singleQuotes:false,codeButtons:true,shortcut:true};
+chrome.runtime.onInstalled.addListener(()=>{chrome.storage.sync.get(defaults,items=>chrome.storage.sync.set({...defaults,...items}));chrome.contextMenus.create({id:'codeformat-selection',title:'Format selected code with CodeFormat',contexts:['selection']})});
+chrome.contextMenus.onClicked.addListener((info,tab)=>{if(info.menuItemId==='codeformat-selection'&&tab?.id)chrome.tabs.sendMessage(tab.id,{type:'CODEFORMAT_PREVIEW',code:info.selectionText,source:'selection'}).catch(()=>{});});
+chrome.commands.onCommand.addListener(command=>{if(command!=='format-code')return;chrome.tabs.query({active:true,currentWindow:true},tabs=>{if(tabs[0]?.id)chrome.tabs.sendMessage(tabs[0].id,{type:'CODEFORMAT_SHORTCUT'}).catch(()=>{});});});

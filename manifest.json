@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "CodeFormat — Format Code. Anywhere. Any Language.",
+  "short_name": "CodeFormat",
+  "version": "1.0.0",
+  "description": "Format code in web editors and code blocks with local, private formatting tools.",
+  "permissions": ["activeTab", "storage", "contextMenus", "scripting"],
+  "host_permissions": [],
+  "background": { "service_worker": "src/background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "CodeFormat" },
+  "options_page": "options.html",
+  "commands": {
+    "format-code": { "suggested_key": { "default": "Ctrl+Shift+F", "mac": "Command+Shift+F" }, "description": "Format code in the current editor" }
+  },
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["src/formatter.js", "src/content.js"], "css": ["src/content.css"], "run_at": "document_idle", "all_frames": false }],
+  "icons": { "16": "src/icons/icon16.png", "48": "src/icons/icon48.png", "128": "src/icons/icon128.png" }
+}

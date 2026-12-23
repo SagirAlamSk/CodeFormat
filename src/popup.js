@@ -1,0 +1,5 @@
+const $=id=>document.getElementById(id);let lastFormatted='';chrome.storage.sync.get({indent:'2',semi:true,singleQuotes:false},s=>{});
+$('settings').addEventListener('click',()=>chrome.tabs.create({url:chrome.runtime.getURL('options.html')}));
+function status(msg,type=''){ $('status').textContent=msg;$('status').className='status '+type }
+$('format').addEventListener('click',()=>{let lang=$('language').value;chrome.tabs.query({active:true,currentWindow:true},tabs=>{let tab=tabs[0];if(!tab?.id){status('No active tab found.','error');return}chrome.tabs.sendMessage(tab.id,{type:'CODEFORMAT_FORMAT',language:lang},()=>{if(chrome.runtime.lastError)status('This page does not allow extension access.','error');else status('Preview opened on the page. Apply when ready.','success')})})});
+$('copy').addEventListener('click',()=>{chrome.tabs.query({active:true,currentWindow:true},tabs=>{let id=tabs[0]?.id;if(!id)return;chrome.tabs.sendMessage(id,{type:'CODEFORMAT_COPY'},()=>{if(chrome.runtime.lastError)status('Open the formatting preview first.','error');else status('Copy action sent to preview.','success')})})});
