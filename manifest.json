@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "CodeFormat — Format Code. Anywhere. Any Language.",
   "short_name": "CodeFormat",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Format code in web editors and code blocks with local, private formatting tools.",
   "permissions": [
     "activeTab",
@@ -10,7 +10,9 @@
     "contextMenus",
     "scripting"
   ],
-  "host_permissions": [],
+  "host_permissions": [
+    "<all_urls>"
+  ],
   "background": {
     "service_worker": "src/background.js"
   },
